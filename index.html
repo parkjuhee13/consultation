@@ -231,8 +231,7 @@
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1e1633] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
 
   <script>
-    // 발급받은 Web3Forms Access Key를 아래 따옴표 안에 넣어주세요.
-    const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+    const WEB3FORMS_ACCESS_KEY = "A9fa0e18-809a-4640-bb18-cb64fb7b5067";
 
     const CATEGORIES = [
       { id: "stable", icon: "🛡️", title: "안정형 · 원금보장 추구", desc: "국채, RP, 원금보장형 ELB·DLB" },
@@ -358,7 +357,7 @@
 
       const payload = {
         access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `[유진 WM 상담신청] ${clientName} (${selectedMethod})`,
+        subject: `[유진투자증권 상담신청] ${clientName} (${selectedMethod})`,
         from_name: "유진투자증권 여의도WM센터 상담페이지",
         "고객명/법인명": clientName,
         "연락처": clientPhone,
@@ -378,21 +377,16 @@
       `;
 
       try {
-        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
-          const res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(payload)
-          });
-          const data = await res.json();
-          if (!data.success) throw new Error(data.message || "전송 실패");
-        }
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || "전송 실패");
 
         document.getElementById("modalTitle").textContent = "상담 신청이 접수되었습니다";
-        document.getElementById("modalDesc").textContent =
-          WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY"
-            ? "테스트 모드입니다. Web3Forms 키를 입력하시면 Gmail로 즉시 수신됩니다."
-            : "확인 후 박주희PB가 빠르게 연락드리겠습니다.";
+        document.getElementById("modalDesc").textContent = "확인 후 박주희PB가 빠르게 연락드리겠습니다.";
         document.getElementById("modalSummary").innerHTML = summaryHtml;
         modal.classList.remove("hidden");
         modal.classList.add("flex");
