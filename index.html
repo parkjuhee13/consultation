@@ -331,7 +331,7 @@
       modal.classList.remove("flex");
     });
 
-    // 폼 제출 (Web3Forms → Gmail 전송)
+    // 폼 제출 (FormData 방식 → Web3Forms → Gmail 전송)
     document.getElementById("consultForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
@@ -365,14 +365,13 @@
         `문의 내용: ${clientMemo}`
       ].join("\n");
 
-      const payload = {
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `[유진투자증권 상담신청] ${clientName} (${selectedMethod})`,
-        from_name: "유진투자증권 여의도WM센터 상담페이지",
-        name: clientName,
-        phone: clientPhone,
-        message: detailMessage
-      };
+      const formData = new FormData();
+      formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+      formData.append("subject", `[유진투자증권 상담신청] ${clientName} (${selectedMethod})`);
+      formData.append("from_name", "유진투자증권 여의도WM센터 상담페이지");
+      formData.append("name", clientName);
+      formData.append("phone", clientPhone);
+      formData.append("message", detailMessage);
 
       const summaryHtml = `
         <div><strong>성함/법인명:</strong> ${clientName}</div>
@@ -385,8 +384,7 @@
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload)
+          body: formData
         });
         const data = await res.json();
         if (!res.ok || !data.success) {
