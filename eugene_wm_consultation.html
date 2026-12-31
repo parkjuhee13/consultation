@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>유진투자증권 여의도WM센터 박주희PB | 1:1 상담 신청</title>
+  <meta name="description" content="복잡한 자산관리, 가볍게 시작하는 1:1 케어 - 밸런스 맞춤형 포트폴리오와 생생한 현장 금융챌린지" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    * { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: #f4f1f8; color: #1e1633; }
+    .hero-gradient {
+      background: linear-gradient(145deg, #21113b 0%, #3d1d6b 55%, #56288a 100%);
+    }
+    .gold-text { color: #e8c97a; }
+    .gold-bg { background: linear-gradient(135deg, #d4af5f 0%, #f0d78c 50%, #c69a45 100%); }
+    .gold-border { border-color: rgba(232, 201, 122, 0.45); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2d1650 0%, #4b2380 100%);
+      box-shadow: 0 10px 24px rgba(45, 22, 80, 0.25);
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .cat-card {
+      border: 1.5px solid #e6dff0;
+      background: #ffffff;
+      transition: all 0.18s ease;
+    }
+    .cat-card.selected {
+      border-color: #4b2380;
+      background: #faf7fe;
+      box-shadow: 0 6px 18px rgba(75, 35, 128, 0.10);
+    }
+    .cat-card.selected .cat-icon {
+      background: linear-gradient(135deg, #2d1650 0%, #4b2380 100%);
+      color: #f0d78c;
+    }
+    .cat-card.selected .cat-check {
+      background: #4b2380;
+      border-color: #4b2380;
+      color: #f0d78c;
+    }
+    .method-btn {
+      border: 1.5px solid #e2daf0;
+      background: #ffffff;
+      color: #4b3f66;
+      transition: all 0.15s ease;
+    }
+    .method-btn.active {
+      border-color: #4b2380;
+      background: #2d1650;
+      color: #f3dc98;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="min-h-screen py-5 px-4 flex justify-center">
+  <main class="w-full max-w-md space-y-4 pb-10">
+
+    <!-- 상단 배너 -->
+    <section class="hero-gradient rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+      <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full opacity-15" style="background: radial-gradient(circle, #e8c97a 0%, transparent 70%);"></div>
+
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-1.5 h-5 rounded-full gold-bg inline-block"></span>
+        <span class="text-sm font-semibold tracking-tight text-white/95">유진투자증권 여의도WM센터 박주희PB</span>
+      </div>
+
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border gold-border bg-white/10 text-xs font-medium gold-text mb-3.5">
+        <span>♛</span>
+        <span>1:1 프라이빗 자산관리</span>
+      </div>
+
+      <h1 class="text-[23px] leading-[1.35] font-extrabold tracking-tight mb-2.5 break-keep">
+        복잡한 자산관리,<br />가볍게 시작하는 1:1 케어
+      </h1>
+      <p class="text-[13.5px] leading-relaxed text-white/85 break-keep mb-5">
+        밸런스 맞춤형 포트폴리오와 생생한 현장 금융챌린지
+      </p>
+
+      <div class="border-t border-white/15 pt-4 space-y-2.5 text-[13px] text-white/95">
+        <div class="flex items-start gap-2.5">
+          <span class="gold-text font-bold mt-0.5">✓</span>
+          <span class="break-keep">매크로와 밸류 고려한 밸런스 투자</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="gold-text font-bold mt-0.5">✓</span>
+          <span class="break-keep">직장인과 금융소득종합과세자 고려한 ISA, 연금저축 활용 전략</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="gold-text font-bold mt-0.5">✓</span>
+          <span class="break-keep">법인업무, 자금운용 전담 밀착 케어</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="gold-text font-bold mt-0.5">✓</span>
+          <span class="break-keep">바쁜 일정을 아껴주는 맞춤 방문 상담</span>
+        </div>
+        <div class="flex items-start gap-2.5">
+          <span class="gold-text font-bold mt-0.5">✓</span>
+          <span class="break-keep">자산관리를 넘어 경험을 넓히는 금융챌린지</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 상담 신청 폼 -->
+    <form id="consultForm" class="space-y-4">
+
+      <!-- STEP 1: 상담 카테고리 선택 (복수선택) -->
+      <section class="bg-white rounded-3xl p-5 shadow-sm border border-[#e9e2f3]">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-[#2d1650] text-[#f0d78c] text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="text-[15.5px] font-bold text-[#1e1633]">상담 카테고리 선택 <span class="text-rose-500">*</span></h2>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="selectedCountBadge" class="text-[11.5px] font-bold px-2.5 py-1 rounded-full bg-[#f2ecf9] text-[#4b2380]">0개 선택</span>
+            <span class="text-[11px] text-[#7c7093]">복수선택</span>
+          </div>
+        </div>
+
+        <div id="categoryList" class="space-y-2.5"></div>
+      </section>
+
+      <!-- STEP 2: 고객 정보 및 희망 일시 -->
+      <section class="bg-white rounded-3xl p-5 shadow-sm border border-[#e9e2f3] space-y-4">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="w-6 h-6 rounded-full bg-[#2d1650] text-[#f0d78c] text-xs font-bold flex items-center justify-center">2</span>
+          <h2 class="text-[15.5px] font-bold text-[#1e1633]">고객 정보 및 희망 상담 일시</h2>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#5a4e73] mb-2">희망 상담 방식 <span class="text-rose-500">*</span></label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-method="방문 상담" class="method-btn active rounded-xl py-2.5 text-xs">방문 상담</button>
+            <button type="button" data-method="유선 상담" class="method-btn rounded-xl py-2.5 text-xs">유선 상담</button>
+            <button type="button" data-method="센터 내방" class="method-btn rounded-xl py-2.5 text-xs">센터 내방</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3">
+          <div>
+            <label for="clientName" class="block text-xs font-semibold text-[#5a4e73] mb-1.5">성함 / 법인명 <span class="text-rose-500">*</span></label>
+            <input id="clientName" type="text" required placeholder="예: 홍길동 / (주)유진컴퍼니"
+              class="w-full rounded-xl border border-[#dfd6ec] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4b2380] focus:ring-2 focus:ring-[#4b2380]/10" />
+          </div>
+          <div>
+            <label for="clientPhone" class="block text-xs font-semibold text-[#5a4e73] mb-1.5">연락처 <span class="text-rose-500">*</span></label>
+            <input id="clientPhone" type="tel" required placeholder="010-0000-0000"
+              class="w-full rounded-xl border border-[#dfd6ec] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4b2380] focus:ring-2 focus:ring-[#4b2380]/10" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="preferredDate" class="block text-xs font-semibold text-[#5a4e73] mb-1.5">희망 날짜</label>
+            <input id="preferredDate" type="date"
+              class="w-full rounded-xl border border-[#dfd6ec] px-3 py-2.5 text-sm focus:outline-none focus:border-[#4b2380]" />
+          </div>
+          <div>
+            <label for="preferredTime" class="block text-xs font-semibold text-[#5a4e73] mb-1.5">희망 시간대</label>
+            <select id="preferredTime"
+              class="w-full rounded-xl border border-[#dfd6ec] px-3 py-2.5 text-sm bg-white focus:outline-none focus:border-[#4b2380]">
+              <option value="시간 무관">시간 무관</option>
+              <option value="오전 (09:00~12:00)">오전 (09:00~12:00)</option>
+              <option value="오후 (12:00~15:00)">오후 (12:00~15:00)</option>
+              <option value="늦은 오후 (15:00~18:00)">늦은 오후 (15:00~18:00)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="clientMemo" class="block text-xs font-semibold text-[#5a4e73] mb-1.5">궁금하신 내용 (선택)</label>
+          <textarea id="clientMemo" rows="3" placeholder="관심 상품, 현재 고민, 방문 희망 지역 등을 편하게 남겨주세요."
+            class="w-full rounded-xl border border-[#dfd6ec] px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#4b2380] focus:ring-2 focus:ring-[#4b2380]/10 resize-none"></textarea>
+        </div>
+
+        <button id="submitBtn" type="submit"
+          class="w-full btn-primary text-white font-bold text-[15px] py-3.5 rounded-2xl transition flex items-center justify-center gap-2">
+          <span>상담 신청하기</span>
+          <span class="gold-text">→</span>
+        </button>
+      </section>
+    </form>
+
+    <!-- QR코드 & 링크 복사 (나란히 배치, 바탕화면 저장 제외) -->
+    <section class="bg-white rounded-3xl p-4 shadow-sm border border-[#e9e2f3]">
+      <div class="grid grid-cols-2 gap-3 items-center">
+        <div class="flex flex-col items-center justify-center bg-[#faf7fe] rounded-2xl p-3 border border-[#ece5f6]">
+          <div id="qrcode" class="bg-white p-1.5 rounded-lg shadow-xs"></div>
+          <span class="text-[11px] font-semibold text-[#5a4e73] mt-2">QR 스캔 공유</span>
+        </div>
+        <div class="flex flex-col justify-center space-y-2.5 px-1">
+          <div>
+            <p class="text-[13px] font-bold text-[#1e1633]">페이지 공유하기</p>
+            <p class="text-[11.5px] text-[#73668c] leading-snug mt-0.5 break-keep">
+              주변 지인·법인 담당자에게 링크를 바로 전달할 수 있습니다.
+            </p>
+          </div>
+          <button type="button" id="copyLinkBtn"
+            class="w-full py-2.5 px-3 rounded-xl border border-[#4b2380] bg-[#f6f1fc] text-[#35185c] text-xs font-bold hover:bg-[#ece3f7] active:scale-95 transition">
+            🔗 링크 복사
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 브랜드 안내 -->
+    <footer class="text-center pt-2 text-[11.5px] text-[#7c7093] space-y-0.5">
+      <p class="font-semibold text-[#4b3f66]">유진투자증권 여의도WM센터 박주희PB</p>
+      <p>서울 영등포구 여의도동 국제금융로 24, 유진빌딩</p>
+    </footer>
+  </main>
+
+  <!-- 접수 완료 모달 -->
+  <div id="resultModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 rounded-full bg-[#f2ecf9] text-[#4b2380] flex items-center justify-center mx-auto text-xl font-bold">✓</div>
+      <div>
+        <h3 id="modalTitle" class="text-lg font-extrabold text-[#1e1633]">상담 신청이 접수되었습니다</h3>
+        <p id="modalDesc" class="text-[13px] text-[#6a5d82] mt-1.5 leading-relaxed break-keep">
+          확인 후 박주희PB가 빠르게 연락드리겠습니다.
+        </p>
+      </div>
+      <div id="modalSummary" class="text-left bg-[#faf7fe] border border-[#ebe3f5] rounded-2xl p-3.5 text-xs text-[#3b2f52] space-y-1.5 leading-relaxed"></div>
+      <button type="button" id="closeModalBtn" class="w-full btn-primary text-white font-bold py-3 rounded-xl text-sm">확인</button>
+    </div>
+  </div>
+
+  <!-- 토스트 -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-[#1e1633] text-white text-xs font-medium px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"></div>
+
+  <script>
+    // 발급받은 Web3Forms Access Key를 아래 따옴표 안에 넣어주세요.
+    const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+
+    const CATEGORIES = [
+      { id: "stable", icon: "🛡️", title: "안정형 · 원금보장 추구", desc: "국채, RP, 원금보장형 ELB·DLB" },
+      { id: "balanced", icon: "⚖️", title: "위험중립형 · 절세 및 균형 투자", desc: "미국채, 회사채, 채권혼합형 ETF" },
+      { id: "growth", icon: "📈", title: "적극투자형 · 성장 중심 투자", desc: "국내·해외 우량주, 액티브형 ETF, 랩" },
+      { id: "tax", icon: "🏛️", title: "절세 · 증여 · 은퇴 설계", desc: "ISA·연금·IRP 절세, 가족 증여·상속" },
+      { id: "corp", icon: "🏢", title: "법인 계좌개설 · 자금운용", desc: "유휴자금 운용, 법인 계좌·실무 지원" },
+      { id: "challenge", icon: "🚀", title: "금융챌린지", desc: "금융세미나 참석, 부동산 임장, 주식스터디, 자녀 금융공부" }
+    ];
+
+    const selectedCategories = new Set();
+    let selectedMethod = "방문 상담";
+
+    const categoryListEl = document.getElementById("categoryList");
+    const countBadgeEl = document.getElementById("selectedCountBadge");
+
+    function renderCategories() {
+      categoryListEl.innerHTML = "";
+      CATEGORIES.forEach(cat => {
+        const isSelected = selectedCategories.has(cat.id);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-card w-full text-left rounded-2xl p-3.5 flex items-center gap-3 ${isSelected ? "selected" : ""}`;
+        btn.innerHTML = `
+          <div class="cat-icon w-10 h-10 rounded-xl bg-[#f3eef9] text-lg flex items-center justify-center shrink-0 transition">${cat.icon}</div>
+          <div class="flex-1 min-w-0">
+            <div class="text-[14px] font-bold text-[#1e1633] leading-snug break-keep">${cat.title}</div>
+            <div class="text-[12px] text-[#706388] leading-snug mt-0.5 break-keep">${cat.desc}</div>
+          </div>
+          <div class="cat-check w-5 h-5 rounded-full border-2 border-[#d4cae6] flex items-center justify-center text-[11px] font-bold shrink-0 transition">
+            ${isSelected ? "✓" : ""}
+          </div>
+        `;
+        btn.addEventListener("click", () => {
+          if (selectedCategories.has(cat.id)) {
+            selectedCategories.delete(cat.id);
+          } else {
+            selectedCategories.add(cat.id);
+          }
+          countBadgeEl.textContent = `${selectedCategories.size}개 선택`;
+          renderCategories();
+        });
+        categoryListEl.appendChild(btn);
+      });
+    }
+
+    renderCategories();
+
+    // 상담 방식 토글
+    document.querySelectorAll(".method-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".method-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedMethod = btn.dataset.method;
+      });
+    });
+
+    // 토스트 알림
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.remove("opacity-0");
+      setTimeout(() => toast.classList.add("opacity-0"), 2200);
+    }
+
+    // QR코드 생성
+    const shareUrl = window.location.href;
+    new QRCode(document.getElementById("qrcode"), {
+      text: shareUrl,
+      width: 96,
+      height: 96,
+      colorDark: "#2d1650",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+
+    // 링크 복사
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+        showToast("상담 신청 링크가 복사되었습니다.");
+      } catch {
+        const temp = document.createElement("input");
+        temp.value = shareUrl;
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand("copy");
+        document.body.removeChild(temp);
+        showToast("상담 신청 링크가 복사되었습니다.");
+      }
+    });
+
+    // 모달 제어
+    const modal = document.getElementById("resultModal");
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    });
+
+    // 폼 제출 (Web3Forms → Gmail 전송)
+    document.getElementById("consultForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (selectedCategories.size === 0) {
+        showToast("상담 카테고리를 1개 이상 선택해 주세요.");
+        categoryListEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+
+      const chosenTitles = CATEGORIES
+        .filter(c => selectedCategories.has(c.id))
+        .map(c => c.title);
+
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientPhone = document.getElementById("clientPhone").value.trim();
+      const preferredDate = document.getElementById("preferredDate").value || "미지정";
+      const preferredTime = document.getElementById("preferredTime").value;
+      const clientMemo = document.getElementById("clientMemo").value.trim() || "없음";
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = "<span>접수 중...</span>";
+
+      const payload = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `[유진 WM 상담신청] ${clientName} (${selectedMethod})`,
+        from_name: "유진투자증권 여의도WM센터 상담페이지",
+        "고객명/법인명": clientName,
+        "연락처": clientPhone,
+        "상담방식": selectedMethod,
+        "선택 카테고리": chosenTitles.join(", "),
+        "희망 날짜": preferredDate,
+        "희망 시간대": preferredTime,
+        "문의 내용": clientMemo
+      };
+
+      const summaryHtml = `
+        <div><strong>성함/법인명:</strong> ${clientName}</div>
+        <div><strong>연락처:</strong> ${clientPhone}</div>
+        <div><strong>상담 방식:</strong> ${selectedMethod}</div>
+        <div><strong>선택 분야:</strong> ${chosenTitles.join(", ")}</div>
+        <div><strong>희망 일시:</strong> ${preferredDate} / ${preferredTime}</div>
+      `;
+
+      try {
+        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== "YOUR_WEB3FORMS_ACCESS_KEY") {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!data.success) throw new Error(data.message || "전송 실패");
+        }
+
+        document.getElementById("modalTitle").textContent = "상담 신청이 접수되었습니다";
+        document.getElementById("modalDesc").textContent =
+          WEB3FORMS_ACCESS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY"
+            ? "테스트 모드입니다. Web3Forms 키를 입력하시면 Gmail로 즉시 수신됩니다."
+            : "확인 후 박주희PB가 빠르게 연락드리겠습니다.";
+        document.getElementById("modalSummary").innerHTML = summaryHtml;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+
+        e.target.reset();
+        selectedCategories.clear();
+        countBadgeEl.textContent = "0개 선택";
+        renderCategories();
+      } catch (err) {
+        showToast("전송 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>상담 신청하기</span><span class="gold-text">→</span>';
+      }
+    });
+  </script>
+</body>
+</html>
