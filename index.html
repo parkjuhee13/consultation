@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>유진투자증권 여의도WM센터 박주희PB | 1:1 프라이빗 재무상담</title>
   <meta name="description" content="유진투자증권 여의도WM센터 박주희PB 1:1 프라이빗 재무상담 및 법인 자금운용 신청" />
+  <meta name="theme-color" content="#2d1650" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="유진WM상담" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
@@ -349,7 +354,6 @@
     .input-group input:focus,
     .input-group textarea:focus { border-color: var(--royal-mid); }
 
-    /* 보라색 버튼 + 흰색 글씨 통일 */
     .submit-btn {
       width: 100%;
       padding: 16px;
@@ -756,6 +760,7 @@
 
 <script>
   const WEB3FORMS_ACCESS_KEY = "4a4019a4-f118-4ada-bf75-62ed4deb5fc2";
+  let toastTimer = null;
 
   function switchView(type) {
     const pView = document.getElementById('personalView');
@@ -805,7 +810,8 @@
     const toast = document.getElementById('toast');
     toast.textContent = msg;
     toast.classList.remove('opacity-0');
-    setTimeout(() => toast.classList.add('opacity-0'), 3200);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.add('opacity-0'), 3200);
   }
 
   // QR코드 생성 (개인 화면 하단)
@@ -835,6 +841,26 @@
     }
   });
 
+  function resetForm(type) {
+    if (type === 'personal') {
+      document.querySelectorAll('#personalOptions .option-item.selected').forEach(el => el.classList.remove('selected'));
+      document.getElementById('personalCount').textContent = '0개 선택';
+      document.querySelectorAll('#personalAmount .chip-btn.selected').forEach(el => el.classList.remove('selected'));
+      const methodBtns = document.querySelectorAll('#personalMethod .chip-btn');
+      methodBtns.forEach((b, i) => b.classList.toggle('selected', i === 0));
+      document.getElementById('pName').value = '';
+      document.getElementById('pPhone').value = '';
+      document.getElementById('pNote').value = '';
+    } else {
+      document.querySelectorAll('#corpOptions .option-item.selected').forEach(el => el.classList.remove('selected'));
+      document.getElementById('corpCount').textContent = '0개 선택';
+      document.querySelectorAll('#corpAmount .chip-btn.selected').forEach(el => el.classList.remove('selected'));
+      document.getElementById('cCompany').value = '';
+      document.getElementById('cName').value = '';
+      document.getElementById('cPhone').value = '';
+    }
+  }
+
   async function submitForm(type) {
     let summary = '';
     let subject = '';
@@ -857,11 +883,11 @@
       const note = document.getElementById('pNote').value.trim();
 
       if (selected.length === 0) {
-        alert('상담 희망 분야를 1개 이상 선택해 주세요.');
+        showToast('상담 희망 분야를 1개 이상 선택해 주세요.');
         return;
       }
       if (!name || !phone) {
-        alert('성함과 연락처를 입력해 주세요.');
+        showToast('성함과 연락처를 입력해 주세요.');
         return;
       }
 
@@ -891,11 +917,11 @@
       const phone = document.getElementById('cPhone').value.trim();
 
       if (selected.length === 0) {
-        alert('법인 상담 분야를 1개 이상 선택해 주세요.');
+        showToast('법인 상담 분야를 1개 이상 선택해 주세요.');
         return;
       }
       if (!company || !name || !phone) {
-        alert('법인명, 성함, 연락처를 모두 입력해 주세요.');
+        showToast('법인명, 성함, 연락처를 모두 입력해 주세요.');
         return;
       }
 
@@ -929,11 +955,12 @@
       if (response.ok && result.success) {
         document.getElementById('summaryText').textContent = summary;
         document.getElementById('resultModal').classList.remove('hidden');
+        resetForm(type);
       } else {
-        alert(`메일 전송에 실패했습니다.\n사유: ${result.message || 'Web3Forms 키 또는 설정을 확인해 주세요.'}`);
+        showToast(`메일 전송 실패: ${result.message || 'Web3Forms 설정을 확인해 주세요.'}`);
       }
     } catch (error) {
-      alert('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+      showToast('네트워크 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
     } finally {
       btn.disabled = false;
       btn.textContent = originalText;
