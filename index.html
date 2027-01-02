@@ -6,16 +6,17 @@
   <title>유진투자증권 여의도WM센터 · 1:1 프라이빗 재무상담</title>
   <style>
     :root {
-      --primary: #162336;
-      --primary-dark: #0F1826;
-      --primary-light: #F3EFE6;
-      --primary-border: #C8B58E;
-      --accent-gold: #9A7B48;
-      --bg: #F6F5F2;
+      --primary: #2B193D;
+      --primary-dark: #1B1028;
+      --primary-mid: #3E2656;
+      --primary-light: #F3EEF6;
+      --accent-gold: #A88B57;
+      --accent-gold-soft: #DFCFAF;
+      --bg: #F7F5F8;
       --card: #FFFFFF;
-      --text: #1E242B;
-      --muted: #666D76;
-      --border: #E6E2DA;
+      --text: #1F1B24;
+      --muted: #67606E;
+      --border: #E5DFE9;
     }
 
     * {
@@ -38,25 +39,25 @@
       min-height: 100vh;
       background: var(--bg);
       padding-bottom: 40px;
-      box-shadow: 0 0 28px rgba(15, 24, 38, 0.08);
+      box-shadow: 0 0 28px rgba(27, 16, 40, 0.08);
     }
 
-    /* 상단 헤더 */
+    /* 상단 헤더 (개인·법인 통일 딥 플럼 퍼플) */
     .header {
-      background: linear-gradient(155deg, #1E2F47 0%, #121C2B 100%);
+      background: linear-gradient(155deg, #3D2457 0%, #1D112B 100%);
       color: #FFFFFF;
-      padding: 28px 20px 26px;
-      border-bottom: 1px solid rgba(200, 181, 142, 0.35);
+      padding: 26px 20px 24px;
+      border-bottom: 1px solid rgba(223, 207, 175, 0.32);
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(200, 181, 142, 0.16);
-      border: 1px solid rgba(200, 181, 142, 0.4);
-      color: #EADBC0;
-      padding: 4px 10px;
+      background: rgba(223, 207, 175, 0.14);
+      border: 1px solid rgba(223, 207, 175, 0.38);
+      color: #EDE1C9;
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
@@ -76,7 +77,7 @@
       padding: 0;
       list-style: none;
       font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.9);
+      color: rgba(255, 255, 255, 0.92);
     }
 
     .check-list li {
@@ -94,10 +95,10 @@
     .section-card {
       background: var(--card);
       border-radius: 18px;
-      padding: 18px 16px;
+      padding: 18px 14px;
       margin-bottom: 14px;
       border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 24, 38, 0.03);
+      box-shadow: 0 2px 12px rgba(27, 16, 40, 0.03);
     }
 
     .section-title-row {
@@ -122,7 +123,7 @@
       height: 24px;
       border-radius: 50%;
       background: var(--primary);
-      color: #F6F3EC;
+      color: #F7F3EA;
       font-size: 13px;
       font-weight: 700;
       display: inline-flex;
@@ -133,8 +134,8 @@
 
     .count-badge {
       background: var(--primary-light);
-      color: var(--accent-gold);
-      border: 1px solid rgba(154, 123, 72, 0.25);
+      color: var(--primary-mid);
+      border: 1px solid rgba(62, 38, 86, 0.16);
       font-size: 12px;
       font-weight: 700;
       padding: 4px 10px;
@@ -149,7 +150,7 @@
       font-weight: 500;
     }
 
-    /* 카테고리 카드 */
+    /* 카테고리 카드 (가로 공간 확대 & 깔끔한 한 줄) */
     .option-list {
       display: flex;
       flex-direction: column;
@@ -160,8 +161,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 12px;
+      gap: 10px;
+      padding: 13px 12px;
       border: 1.5px solid var(--border);
       border-radius: 14px;
       cursor: pointer;
@@ -171,57 +172,60 @@
 
     .option-item.selected {
       border-color: var(--accent-gold);
-      background: #FAF7F2;
+      background: #F9F5FC;
     }
 
     .option-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
       min-width: 0;
     }
 
     .icon-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #F4F2EE;
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: #F4F0F7;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 20px;
+      font-size: 19px;
       flex-shrink: 0;
     }
 
     .option-item.selected .icon-box {
-      background: var(--primary-light);
-      color: var(--primary);
+      background: #EBE2F2;
     }
 
     .option-text {
       min-width: 0;
+      flex: 1;
     }
 
     .option-title {
       font-size: 14.5px;
       font-weight: 700;
       color: var(--text);
-      margin-bottom: 2px;
-      letter-spacing: -0.3px;
+      margin-bottom: 3px;
+      letter-spacing: -0.35px;
+      word-break: keep-all;
     }
 
     .option-desc {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--muted);
+      letter-spacing: -0.35px;
+      line-height: 1.35;
       word-break: keep-all;
     }
 
     .radio-circle {
-      width: 22px;
-      height: 22px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
-      border: 2px solid #D1CCC2;
+      border: 2px solid #CFC6D6;
       flex-shrink: 0;
       position: relative;
       transition: all 0.15s ease;
@@ -234,8 +238,8 @@
 
     .option-item.selected .radio-circle::after {
       content: "✓";
-      color: #F6F3EC;
-      font-size: 13px;
+      color: #F7F3EA;
+      font-size: 12px;
       font-weight: 800;
       position: absolute;
       top: 50%;
@@ -252,7 +256,7 @@
 
     .chip-btn {
       flex: 1 1 calc(33.33% - 8px);
-      min-width: 88px;
+      min-width: 86px;
       padding: 11px 6px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
@@ -268,13 +272,13 @@
 
     .chip-btn.selected {
       border-color: var(--accent-gold);
-      background: #FAF7F2;
+      background: #F9F5FC;
       color: var(--primary);
     }
 
-    /* 입력 필드 */
+    /* 입력 필드 (textarea 잘림 해결) */
     .input-group {
-      margin-bottom: 12px;
+      margin-bottom: 13px;
     }
 
     .input-group label {
@@ -282,21 +286,28 @@
       font-size: 13px;
       font-weight: 700;
       margin-bottom: 6px;
-      color: #374151;
+      color: #342C3D;
     }
 
     .input-group input,
     .input-group textarea {
       width: 100%;
-      padding: 12px;
+      padding: 13px 14px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-size: 14px;
       font-family: inherit;
+      line-height: 1.5;
       color: var(--text);
       background: #FFFFFF;
       outline: none;
       transition: border-color 0.15s ease;
+    }
+
+    .input-group textarea {
+      min-height: 88px;
+      resize: vertical;
+      display: block;
     }
 
     .input-group input:focus,
@@ -310,18 +321,18 @@
       padding: 16px;
       border: none;
       border-radius: 14px;
-      background: var(--primary);
-      color: #FAF8F3;
+      background: linear-gradient(135deg, #3A2252 0%, #231333 100%);
+      color: #FAF6EE;
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.2px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(18, 28, 43, 0.18);
-      transition: background 0.15s ease;
+      box-shadow: 0 8px 18px rgba(35, 19, 51, 0.22);
+      transition: opacity 0.15s ease;
     }
 
     .submit-btn:active {
-      background: var(--primary-dark);
+      opacity: 0.92;
       transform: scale(0.99);
     }
 
@@ -329,16 +340,16 @@
     .corp-divider {
       margin-top: 22px;
       padding-top: 18px;
-      border-top: 1.5px dashed #D6D0C5;
+      border-top: 1.5px dashed #D6CDDD;
     }
 
     .corp-switch-btn {
       width: 100%;
       padding: 15px 16px;
       border-radius: 14px;
-      border: 1px solid #D8D2C7;
-      background: #EFECE6;
-      color: #162336;
+      border: 1px solid #D3C9DC;
+      background: #EFEAF4;
+      color: var(--primary);
       font-size: 14px;
       font-weight: 700;
       display: flex;
@@ -351,9 +362,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(200, 181, 142, 0.16);
-      border: 1px solid rgba(200, 181, 142, 0.35);
-      color: #EADBC0;
+      background: rgba(223, 207, 175, 0.14);
+      border: 1px solid rgba(223, 207, 175, 0.36);
+      color: #EDE1C9;
       border-radius: 999px;
       padding: 6px 12px;
       font-size: 12.5px;
@@ -370,7 +381,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(15, 24, 38, 0.6);
+      background: rgba(27, 16, 40, 0.62);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -395,7 +406,7 @@
     }
 
     .summary-box {
-      background: #FAF7F2;
+      background: #F9F5FC;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px;
@@ -428,7 +439,7 @@
         <div class="section-title-row">
           <div class="section-title">
             <span class="step-num">1</span>
-            <span>상담 희망 분야 선택 <span style="color:#B45309">*</span></span>
+            <span>상담 희망 분야 선택 <span style="color:#A88B57">*</span></span>
           </div>
           <div>
             <span id="personalCount" class="count-badge">0개 선택</span>
@@ -442,7 +453,7 @@
               <div class="icon-box">🛡️</div>
               <div class="option-text">
                 <div class="option-title">만기 자금 · 안정적 재투자</div>
-                <div class="option-desc">예금·RP·ELB/DLB 만기 후 대안 설계</div>
+                <div class="option-desc">예금·RP·ELB/DLB 만기 대안 설계</div>
               </div>
             </div>
             <div class="radio-circle"></div>
@@ -453,13 +464,13 @@
               <div class="icon-box">⚖️</div>
               <div class="option-text">
                 <div class="option-title">현금흐름 · 채권 포트폴리오</div>
-                <div class="option-desc">월/분기 이자·배당 설계, 국채·회사채</div>
+                <div class="option-desc">이자·배당 설계, 국채·회사채 투자</div>
               </div>
             </div>
             <div class="radio-circle"></div>
           </div>
 
-          <div class="option-item" data-value="주식(국내/해외) · ETF 포트폴리오 점검">
+          <div class="option-item" data-value="주식(국내/해외) · ETF 점검">
             <div class="option-left">
               <div class="icon-box">📈</div>
               <div class="option-text">
@@ -475,7 +486,7 @@
               <div class="icon-box">🏛️</div>
               <div class="option-text">
                 <div class="option-title">절세 · 연금 · 은퇴 설계</div>
-                <div class="option-desc">ISA·연금저축·IRP, 금융소득종합과세 대비</div>
+                <div class="option-desc">ISA·연금·IRP, 종합과세 대비</div>
               </div>
             </div>
             <div class="radio-circle"></div>
@@ -486,7 +497,7 @@
               <div class="icon-box">🧭</div>
               <div class="option-text">
                 <div class="option-title">전체 자산 종합 진단</div>
-                <div class="option-desc">흩어진 금융자산의 통합 정리 및 방향 수립</div>
+                <div class="option-desc">흩어진 금융자산 통합 정리·방향 수립</div>
               </div>
             </div>
             <div class="radio-circle"></div>
@@ -536,7 +547,7 @@
         </div>
         <div class="input-group" style="margin-bottom:0;">
           <label for="pNote">요청 사항 (선택)</label>
-          <textarea id="pNote" rows="2" placeholder="궁금하신 점이나 편하신 시간대를 남겨주세요."></textarea>
+          <textarea id="pNote" rows="3" placeholder="궁금하신 점이나 편하신 시간대를 남겨주세요."></textarea>
         </div>
       </div>
 
@@ -554,9 +565,9 @@
     </div>
   </div>
 
-  <!-- ================= 법인 고객 전용 화면 ================= -->
+  <!-- ================= 법인 고객 전용 화면 (개인 딥 플럼 톤 통일) ================= -->
   <div id="corpView" class="hidden">
-    <div class="header" style="background: linear-gradient(155deg, #273240 0%, #10161E 100%);">
+    <div class="header">
       <button type="button" class="back-btn" onclick="switchView('personal')">← 개인 재무상담으로 돌아가기</button>
       <div class="badge">유진투자증권 여의도WM센터 · 법인 전용</div>
       <h1>법인 자금운용 · 계좌개설</h1>
@@ -571,7 +582,7 @@
         <div class="section-title-row">
           <div class="section-title">
             <span class="step-num">1</span>
-            <span>법인 상담 분야 선택 <span style="color:#B45309">*</span></span>
+            <span>법인 상담 분야 선택 <span style="color:#A88B57">*</span></span>
           </div>
           <span id="corpCount" class="count-badge">0개 선택</span>
         </div>
@@ -582,7 +593,7 @@
               <div class="icon-box">💼</div>
               <div class="option-text">
                 <div class="option-title">단기 유휴자금 운용</div>
-                <div class="option-desc">MMT·RP·전단채·채권 등 법인 현금 관리</div>
+                <div class="option-desc">MMT·RP·전단채·채권 현금 관리</div>
               </div>
             </div>
             <div class="radio-circle"></div>
@@ -604,7 +615,7 @@
               <div class="icon-box">🏛️</div>
               <div class="option-text">
                 <div class="option-title">법인 절세 · 대표님 자산 연계</div>
-                <div class="option-desc">법인 유보금 및 대표이사 자산 관리 전략</div>
+                <div class="option-desc">법인 유보금·대표이사 자산 연계</div>
               </div>
             </div>
             <div class="radio-circle"></div>
@@ -659,9 +670,9 @@
 <!-- 접수 완료 모달 -->
 <div id="resultModal" class="modal-overlay hidden">
   <div class="modal-box">
-    <div style="font-size:32px; color:#9A7B48;">✓</div>
+    <div style="font-size:32px; color:#A88B57;">✓</div>
     <h3>상담 예약이 접수되었습니다</h3>
-    <div style="font-size:13px; color:#666D76;">요청하신 내용을 확인한 뒤, 정성껏 안내드리겠습니다.</div>
+    <div style="font-size:13px; color:#67606E;">요청하신 내용을 확인한 뒤, 정성껏 안내드리겠습니다.</div>
     <div id="summaryText" class="summary-box"></div>
     <button type="button" class="submit-btn" onclick="closeModal()">확인</button>
   </div>
