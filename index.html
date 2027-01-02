@@ -41,7 +41,6 @@
       box-shadow: 0 0 28px rgba(44, 9, 84, 0.1);
     }
 
-    /* 레퍼런스 느낌의 로열 퍼플 히어로 카드 (개인·법인 통일) */
     .hero-wrap {
       padding: 16px 16px 6px;
     }
@@ -57,19 +56,19 @@
     .top-label {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      font-weight: 700;
+      gap: 9px;
+      font-size: 13.5px;
+      font-weight: 800;
       color: #FFFFFF;
       margin-bottom: 14px;
-      letter-spacing: -0.2px;
+      letter-spacing: -0.25px;
     }
 
     .top-bar {
       width: 3px;
-      height: 15px;
+      height: 16px;
       border-radius: 2px;
-      background: #E1BEE7;
+      background: #D8B4FE;
       flex-shrink: 0;
     }
 
@@ -120,7 +119,6 @@
       margin-top: 7px;
     }
 
-    /* 메인 카드 영역 */
     .content {
       padding: 12px 16px 16px;
     }
@@ -183,7 +181,6 @@
       font-weight: 600;
     }
 
-    /* 카테고리 카드 */
     .option-list {
       display: flex;
       flex-direction: column;
@@ -282,7 +279,6 @@
       transform: translate(-50%, -50%);
     }
 
-    /* 칩 버튼 그룹 */
     .chip-group {
       display: flex;
       flex-wrap: wrap;
@@ -311,7 +307,6 @@
       color: var(--royal-deep);
     }
 
-    /* 입력 필드 */
     .input-group {
       margin-bottom: 13px;
     }
@@ -350,7 +345,6 @@
       border-color: var(--royal-mid);
     }
 
-    /* 버튼 */
     .submit-btn {
       width: 100%;
       padding: 16px;
@@ -371,7 +365,6 @@
       transform: scale(0.99);
     }
 
-    /* 법인 분리 버튼 */
     .corp-divider {
       margin-top: 22px;
       padding-top: 18px;
@@ -412,7 +405,6 @@
       display: none !important;
     }
 
-    /* 완료 모달 */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -477,7 +469,6 @@
     </div>
 
     <div class="content">
-      <!-- 1. 카테고리 선택 -->
       <div class="section-card">
         <div class="section-title-row">
           <div class="section-title">
@@ -548,7 +539,6 @@
         </div>
       </div>
 
-      <!-- 2. 자산 규모 -->
       <div class="section-card">
         <div class="section-title-row">
           <div class="section-title">
@@ -566,7 +556,6 @@
         </div>
       </div>
 
-      <!-- 3. 상담 방식 & 연락처 -->
       <div class="section-card">
         <div class="section-title-row">
           <div class="section-title">
@@ -598,7 +587,6 @@
         프라이빗 상담 예약하기
       </button>
 
-      <!-- 법인 별도 탭 전환 버튼 -->
       <div class="corp-divider">
         <button type="button" class="corp-switch-btn" onclick="switchView('corp')">
           <span>🏢 법인 자금운용 · 계좌개설 전용 창구</span>
@@ -608,7 +596,7 @@
     </div>
   </div>
 
-  <!-- ================= 법인 고객 전용 화면 (개인 로열 퍼플 톤 통일) ================= -->
+  <!-- ================= 법인 고객 전용 화면 ================= -->
   <div id="corpView" class="hidden">
     <div class="hero-wrap">
       <div class="header">
